@@ -1,0 +1,14 @@
+##
+## Proxmox VE - kasatka
+##
+
+kasatka.orcachill.in {
+	import error_pages
+
+	reverse_proxy https://kasatka.network.orcachill.in:8006 {
+		transport http {
+			tls_trust_pool file /etc/caddy/pki/pve-root-ca-kasatka.pem
+			tls_server_name pve2.net.local
+		}
+	}
+}

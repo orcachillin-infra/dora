@@ -1,0 +1,14 @@
+##
+## Proxmox VE - nukka
+##
+
+nukka.orcachill.in {
+	import error_pages
+
+	reverse_proxy https://10.225.0.3:8006 {
+		transport http {
+			tls_trust_pool file /etc/caddy/pki/pve-root-ca-nukka.pem
+			tls_server_name nukka.host.internal
+		}
+	}
+}
