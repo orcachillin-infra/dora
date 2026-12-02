@@ -1,0 +1,18 @@
+## Multi-Scrobbler on Orkid over NetBird; Caddy handles public HTTPS.
+## Search results stream from MS, so buffering is off for that route.
+scrobble.orcachill.in {
+	import desec
+
+	@search {
+		method POST GET
+		path /api/metadata/search/*
+	}
+
+	handle @search {
+		reverse_proxy orkid.network.orcachill.in:9078 {
+			flush_interval -1
+		}
+	}
+
+	reverse_proxy orkid.network.orcachill.in:9078
+}
