@@ -1,0 +1,8 @@
+##
+##  AudioMuse-AI: sonic analysis for the Navidrome library on shamu
+##
+
+audiomuse.orcachill.in {
+	import error_pages
+	reverse_proxy shamu.network.orcachill.in:8000
+}
