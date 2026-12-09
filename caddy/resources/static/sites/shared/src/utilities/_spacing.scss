@@ -1,0 +1,40 @@
+// spacing utilities. margin + padding, all sides and axes.
+// generated from the space scale so they stay in sync with tokens.
+
+$spaces: (
+  0: 0,
+  1: var(--space-1),
+  2: var(--space-2),
+  3: var(--space-3),
+  4: var(--space-4),
+  5: var(--space-5),
+  6: var(--space-6),
+  7: var(--space-7),
+  8: var(--space-8),
+);
+
+// m = margin, p = padding
+// t/r/b/l = top/right/bottom/left, x = inline, y = block
+@each $key, $value in $spaces {
+  .m-#{$key} { margin: $value; }
+  .p-#{$key} { padding: $value; }
+
+  .mt-#{$key} { margin-block-start: $value; }
+  .mr-#{$key} { margin-inline-end: $value; }
+  .mb-#{$key} { margin-block-end: $value; }
+  .ml-#{$key} { margin-inline-start: $value; }
+  .mx-#{$key} { margin-inline: $value; }
+  .my-#{$key} { margin-block: $value; }
+
+  .pt-#{$key} { padding-block-start: $value; }
+  .pr-#{$key} { padding-inline-end: $value; }
+  .pb-#{$key} { padding-block-end: $value; }
+  .pl-#{$key} { padding-inline-start: $value; }
+  .px-#{$key} { padding-inline: $value; }
+  .py-#{$key} { padding-block: $value; }
+}
+
+// auto margin helpers
+.m-auto { margin: auto; }
+.mx-auto { margin-inline: auto; }
+.my-auto { margin-block: auto; }

@@ -1,0 +1,33 @@
+// skeleton loaders. gray pulsing blocks while content loads.
+// usage: <div class="skeleton" style="width:12rem;height:1rem"></div>
+
+.skeleton {
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--fg) 10%, var(--bg-alt));
+  animation: shared-skeleton-pulse 1.4s ease-in-out infinite;
+
+  // common shapes
+  &.skeleton-text {
+    height: 1em;
+    width: 100%;
+    margin-block: var(--space-2);
+  }
+
+  &.skeleton-circle {
+    border-radius: 50%;
+  }
+
+  &.skeleton-card {
+    height: 6rem;
+  }
+}
+
+@keyframes shared-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

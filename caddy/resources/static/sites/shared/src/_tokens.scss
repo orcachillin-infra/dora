@@ -1,0 +1,167 @@
+// design tokens — everything here is exposed as a css custom property
+// so sites can override any of them without touching the compiled file.
+
+:root {
+  // ---- color ----
+  // neutral ramp, 0 = darkest, 1000 = lightest
+  --c-white: #ffffff;
+  --c-gray-50: #f8f9fa;
+  --c-gray-100: #f1f3f5;
+  --c-gray-200: #e9ecef;
+  --c-gray-300: #dee2e6;
+  --c-gray-400: #ced4da;
+  --c-gray-500: #adb5bd;
+  --c-gray-600: #868e96;
+  --c-gray-700: #495057;
+  --c-gray-800: #343a40;
+  --c-gray-900: #212529;
+  --c-black: #000000;
+
+  // accents
+  --c-blue: #4dabf7;
+  --c-blue-dim: #1c7ed6;
+  --c-green: #69db7c;
+  --c-yellow: #ffd43b;
+  --c-orange: #ff922b;
+  --c-red: #ff6b6b;
+  --c-purple: #b197fc;
+  --c-pink: #f783ac;
+
+  // semantic aliases — black terminal look by default
+  --bg: var(--c-black);
+  --bg-alt: #1a1a1a;
+  --fg: var(--c-gray-100);
+  --fg-muted: var(--c-gray-500);
+  --border: transparent;
+  --link: var(--c-blue);
+  --link-hover: #74c0fc;
+  --accent: var(--c-blue);
+  --success: var(--c-green);
+  --warning: var(--c-yellow);
+  --danger: var(--c-red);
+
+  // ---- spacing ----
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  // ---- typography ----
+  --font-sans: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2rem;
+  --fs-4xl: 2.5rem;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-loose: 1.75;
+
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+
+  // ---- radii & effects ----
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 8px 24px rgb(0 0 0 / 0.16);
+
+  --transition: 150ms ease;
+
+  // chevron for selects (data uris can't read css vars, so one per theme)
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23adb5bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+// light theme, opt-in via <html data-theme="light">
+:root[data-theme="light"] {
+  --bg: var(--c-white);
+  --bg-alt: var(--c-gray-100);
+  --fg: var(--c-gray-900);
+  --fg-muted: var(--c-gray-600);
+  --border: var(--c-gray-300);
+  --link: var(--c-blue-dim);
+  --link-hover: var(--c-blue);
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23868e96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+// solarized dark — the classic ethan schoenfield palette
+:root[data-theme="solarized"] {
+  --bg: #002b36;
+  --bg-alt: #073642;
+  --fg: #93a1a1;
+  --fg-muted: #657b83;
+  --link: #2aa198;
+  --link-hover: #37c8bf;
+  --accent: #268bd2;
+  --success: #859900;
+  --warning: #b58900;
+  --danger: #dc322f;
+}
+
+// indigo — dark blue/purple
+:root[data-theme="indigo"] {
+  --bg: #13111c;
+  --bg-alt: #1e1b2e;
+  --fg: #d6d3e8;
+  --fg-muted: #8b86a8;
+  --link: #8f7ff5;
+  --link-hover: #b3a6ff;
+  --accent: #7c5cff;
+  --success: #5ee6a8;
+  --warning: #ffd43b;
+  --danger: #ff6b8b;
+}
+
+// ocean — deep blue-black with material palette + teal accent
+:root[data-theme="ocean"] {
+  // raw palette (max's spec)
+  --c-red: #f07178;
+  --c-orange: #f78c6c;
+  --c-yellow: #ffcb6b;
+  --c-green: #c3e88d;
+  --c-blue: #82aaff;
+  --c-blue-dim: #6183e8;
+  --c-purple: #c792ea;
+  --c-pink: #ff9cac;
+  --c-gray-50: #dddee7;
+  --c-gray-100: #c4c6d4;
+  --c-gray-200: #a6accd;
+  --c-gray-300: #8a90ad;
+  --c-gray-400: #6b7194;
+  --c-gray-500: #525975;
+  --c-gray-600: #464b5d;
+  --c-gray-700: #363b52;
+  --c-gray-800: #252a3e;
+  --c-gray-900: #191c2b;
+
+  // semantic
+  --bg: #0c0e16;
+  --bg-alt: #191c2b;
+  --fg: #c4c6d4;
+  --fg-muted: #a6accd;
+  --link: #82aaff;
+  --link-hover: #a5c3ff;
+  --accent: #80cbc4;
+  --success: #c3e88d;
+  --warning: #ffcb6b;
+  --danger: #f07178;
+
+  // select chevron in the theme grey
+  --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6accd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+}

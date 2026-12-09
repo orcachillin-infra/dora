@@ -1,0 +1,47 @@
+// tables. .table base, striped + compact modifiers.
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    // separation via background contrast, not borders
+    border-bottom: none;
+  }
+
+  th {
+    color: var(--fg-muted);
+    font-weight: var(--fw-medium);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  // subtle stripe
+  &.table-striped tbody tr:nth-child(odd) {
+    background: var(--bg-alt);
+  }
+
+  tbody tr {
+    transition: background var(--transition);
+  }
+
+  &.table-hover tbody tr:hover {
+    background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  }
+
+  &.table-compact th,
+  &.table-compact td {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  // numeric columns read better right-aligned
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}

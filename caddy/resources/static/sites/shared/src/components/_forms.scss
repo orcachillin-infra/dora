@@ -1,0 +1,127 @@
+// form elements. inputs, selects, textareas, labels, checkboxes, radios.
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  + .form-group {
+    margin-block-start: var(--space-4);
+  }
+}
+
+label {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.input,
+%input-base {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  background: var(--bg-alt);
+  color: var(--fg);
+  transition: background var(--transition), box-shadow var(--transition);
+
+  &::placeholder {
+    color: var(--fg-muted);
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  &:disabled {
+    background: var(--bg-alt);
+    cursor: not-allowed;
+  }
+}
+
+.input {
+  @extend %input-base;
+}
+
+textarea.input {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 1em;
+  padding-inline-end: var(--space-6);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--fg) 8%, var(--bg-alt));
+  }
+
+  // the open dropdown list — works in firefox and chromium on most platforms
+  option {
+    background: var(--bg-alt);
+    color: var(--fg);
+
+    &:checked,
+    &:hover {
+      background: var(--accent);
+      color: var(--c-white);
+    }
+  }
+}
+
+// checkbox / radio rows
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--fs-base);
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0;
+    // empty state: faint fill that works on any bg
+    background: color-mix(in srgb, var(--fg) 20%, var(--bg-alt));
+    cursor: pointer;
+    transition: background var(--transition);
+
+    &:hover {
+      background: color-mix(in srgb, var(--fg) 35%, var(--bg-alt));
+    }
+
+    &:checked {
+      background: var(--accent);
+    }
+  }
+
+  // square for checkboxes
+  input[type="checkbox"] {
+    border-radius: var(--radius-sm);
+  }
+
+  // circle for radios
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+}
+
+// inline validation hint
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--fg-muted);
+
+  &.is-error {
+    color: var(--danger);
+  }
+}

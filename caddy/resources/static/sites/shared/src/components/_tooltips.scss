@@ -1,0 +1,61 @@
+// tooltips — pure css via [data-tip]. position with .tip-top/.tip-bottom
+// (default top), or wrap in a positioned parent.
+
+[data-tip] {
+  position: relative;
+
+  &::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + var(--space-2));
+    transform: translateX(-50%) translateY(2px);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    background: var(--c-gray-800);
+    color: var(--fg);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-normal);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--transition), transform var(--transition);
+    z-index: 100;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  &.tip-bottom::after {
+    bottom: auto;
+    top: calc(100% + var(--space-2));
+  }
+
+  &.tip-right::after {
+    left: calc(100% + var(--space-2));
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) translateX(-2px);
+  }
+
+  &.tip-right:hover::after,
+  &.tip-right:focus-visible::after {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  &.tip-left::after {
+    left: auto;
+    right: calc(100% + var(--space-2));
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%) translateX(2px);
+  }
+
+  &.tip-left:hover::after,
+  &.tip-left:focus-visible::after {
+    transform: translateY(-50%) translateX(0);
+  }
+}

@@ -1,0 +1,37 @@
+// pagination. nav.pagination > a/.page, .is-active, .is-disabled
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  a,
+  .page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--fg-muted);
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+
+    &:hover {
+      background: var(--bg-alt);
+      color: var(--fg);
+    }
+
+    &.is-active {
+      background: var(--accent);
+      color: var(--c-white);
+    }
+
+    &.is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+}

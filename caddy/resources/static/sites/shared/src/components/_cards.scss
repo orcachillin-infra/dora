@@ -1,0 +1,58 @@
+// cards, badges, and simple layout helpers.
+
+.card {
+  background: var(--bg-alt);
+  border: none;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+
+  &-header,
+  &-body,
+  &-footer {
+    padding: var(--space-4);
+  }
+
+  &-header {
+    background: color-mix(in srgb, var(--fg) 8%, var(--bg-alt));
+    font-weight: var(--fw-medium);
+  }
+
+  &-footer {
+    background: color-mix(in srgb, var(--fg) 8%, var(--bg-alt));
+  }
+
+  &.is-interactive {
+    transition: transform var(--transition), filter var(--transition);
+
+    &:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1em 0.55em;
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  color: var(--fg-muted);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+
+  &.badge-accent {
+    background: var(--accent);
+    color: var(--c-white);
+  }
+
+  &.badge-success {
+    background: var(--success);
+    color: var(--c-black);
+  }
+
+  &.badge-danger {
+    background: var(--danger);
+    color: var(--c-white);
+  }
+}

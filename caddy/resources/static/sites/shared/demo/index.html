@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>shared — demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/shared.css">
+  <link rel="stylesheet" href="../dist/xterm.css">
+  <style>
+    /* demo-only page styles, not part of the library */
+    main {
+      max-width: 860px;
+      margin-inline: auto;
+      padding: var(--space-6) var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+    }
+    section > h2 {
+      margin-block-end: var(--space-4);
+      padding: var(--space-1) var(--space-3);
+      background: var(--bg-alt);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-block-end: var(--space-3);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .swatch {
+      width: 5rem;
+      height: 3rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-1);
+      font-size: var(--fs-xs);
+      font-family: var(--font-mono);
+    }
+    .demo-form {
+      max-width: 26rem;
+    }
+    #term {
+      height: 20rem;
+      background: var(--bg-alt);
+      padding: var(--space-2);
+    }
+    #term .xterm {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="nav-brand" href="#">shared</a>
+    <ul class="nav-links">
+      <li><a href="#" class="is-active">demo</a></li>
+      <li><a href="#">colors</a></li>
+      <li><a href="#">forms</a></li>
+      <li><button class="btn btn-ghost btn-sm" data-theme-set="">black</button></li>
+      <li><button class="btn btn-ghost btn-sm" data-theme-set="light">light</button></li>
+      <li><button class="btn btn-ghost btn-sm" data-theme-set="solarized">solarized</button></li>
+      <li><button class="btn btn-ghost btn-sm" data-theme-set="indigo">indigo</button></li>
+      <li><button class="btn btn-ghost btn-sm" data-theme-set="ocean">ocean</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h1>shared css demo</h1>
+      <p class="text-muted">everything below is styled by <code>dist/shared.css</code>. resize the window, toggle your os theme, hit the toggle button — it all responds.</p>
+    </section>
+
+    <section>
+      <h2>typography</h2>
+      <h1>h1 heading</h1>
+      <h2>h2 heading</h2>
+      <h3>h3 heading</h3>
+      <h4>h4 heading</h4>
+      <h5>h5 heading</h5>
+      <h6>h6 heading</h6>
+      <p>body text with a <a href="#">link</a>, <strong>bold</strong>, <em>italic</em>, <code>inline code</code>, <mark>highlighted</mark>, and <small>small text</small>.</p>
+      <blockquote>a blockquote looks like this</blockquote>
+      <pre><code>preformatted code block</code></pre>
+      <hr>
+    </section>
+
+    <section>
+      <h2>buttons</h2>
+      <div class="row">
+        <button class="btn">default</button>
+        <button class="btn btn-primary">primary</button>
+        <button class="btn btn-danger">danger</button>
+        <button class="btn btn-ghost">ghost</button>
+        <button class="btn" disabled>disabled</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm">small</button>
+        <button class="btn">normal</button>
+        <button class="btn btn-lg">large</button>
+        <a class="btn btn-primary" href="#">as a link</a>
+      </div>
+      <button class="btn btn-primary btn-block">full width</button>
+    </section>
+
+    <section>
+      <h2>cards &amp; badges</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">plain card</div>
+          <div class="card-body">just some content in the body. nothing fancy.</div>
+          <div class="card-footer">footer</div>
+        </div>
+        <div class="card is-interactive">
+          <div class="card-header">interactive</div>
+          <div class="card-body">hover me, i lift up a little.</div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <p class="mb-2">badges:</p>
+            <div class="row">
+              <span class="badge">default</span>
+              <span class="badge badge-accent">accent</span>
+              <span class="badge badge-success">success</span>
+              <span class="badge badge-danger">danger</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>forms</h2>
+      <form class="demo-form" onsubmit="return false">
+        <div class="form-group">
+          <label for="name">text input</label>
+          <input class="input" id="name" type="text" placeholder="type something...">
+        </div>
+        <div class="form-group">
+          <label for="select">select</label>
+          <select class="input" id="select">
+            <option>one</option>
+            <option>two</option>
+            <option>three</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="msg">textarea</label>
+          <textarea class="input" id="msg" placeholder="multiline..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="disabled-input">disabled</label>
+          <input class="input" id="disabled-input" type="text" value="nope" disabled>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" checked> checkbox</label>
+          <label class="check"><input type="radio" name="r" checked> radio one</label>
+          <label class="check"><input type="radio" name="r"> radio two</label>
+        </div>
+        <p class="hint">a hint under the form</p>
+        <p class="hint is-error">this is an error hint</p>
+      </form>
+    </section>
+
+    <section>
+      <h2>colors</h2>
+      <p class="text-muted mb-4">semantic aliases — these flip in dark mode:</p>
+      <div class="row mb-4">
+        <span class="text-accent">accent</span>
+        <span class="text-success">success</span>
+        <span class="text-danger">danger</span>
+        <span class="text-muted">muted</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:var(--c-blue);color:#fff">blue</div>
+        <div class="swatch" style="background:var(--c-green)">green</div>
+        <div class="swatch" style="background:var(--c-yellow)">yellow</div>
+        <div class="swatch" style="background:var(--c-orange)">orange</div>
+        <div class="swatch" style="background:var(--c-red);color:#fff">red</div>
+        <div class="swatch" style="background:var(--c-purple)">purple</div>
+        <div class="swatch" style="background:var(--c-pink)">pink</div>
+        <div class="swatch" style="background:var(--c-gray-500)">gray</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>utilities</h2>
+      <div class="row">
+        <div class="card p-4"><code>.p-4</code></div>
+        <div class="card px-6 py-2"><code>.px-6 .py-2</code></div>
+        <div class="card m-auto" style="width:8rem"><code>.m-auto</code></div>
+      </div>
+      <p class="text-center text-lg fw-bold mb-2">centered big bold text</p>
+      <p class="text-right text-muted">right aligned muted</p>
+      <p class="truncate" style="max-width:20rem">this long line of text gets cut off with an ellipsis because of .truncate and an inline max-width</p>
+      <div class="d-flex justify-between items-center card p-4 mt-4">
+        <span><code>.d-flex .justify-between</code></span>
+        <span class="grow"></span>
+        <span class="badge badge-accent">items-center</span>
+      </div>
+    </section>
+    <section>
+      <h2>tables</h2>
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr><th>host</th><th>role</th><th class="num">cpu %</th><th class="num">uptime</th><th>status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>shamu</td><td>desktop</td><td class="num">12</td><td class="num">14d</td><td><span class="badge badge-success">up</span></td></tr>
+          <tr><td>luna</td><td>gpu server</td><td class="num">63</td><td class="num">31d</td><td><span class="badge badge-success">up</span></td></tr>
+          <tr><td>dora</td><td>ingress</td><td class="num">8</td><td class="num">90d</td><td><span class="badge badge-success">up</span></td></tr>
+          <tr><td>lily</td><td>internet router</td><td class="num">4</td><td class="num">7d</td><td><span class="badge badge-warning">degraded</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>tabs</h2>
+      <div class="tabs" id="demo-tabs">
+        <button class="tab is-active">overview</button>
+        <button class="tab">logs</button>
+        <button class="tab">settings</button>
+      </div>
+      <div class="tab-panel text-muted">tab content goes here. click around — wiring is js, styling is here.</div>
+    </section>
+
+    <section>
+      <h2>breadcrumbs &amp; pagination</h2>
+      <ol class="breadcrumbs mb-4">
+        <li><a href="#">home</a></li>
+        <li><a href="#">servers</a></li>
+        <li><a href="#">proxmox</a></li>
+        <li><span class="is-current">nukka</span></li>
+      </ol>
+      <nav class="pagination">
+        <a href="#" class="is-disabled">‹</a>
+        <a href="#">1</a>
+        <a href="#" class="is-active">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">›</a>
+      </nav>
+    </section>
+
+    <section>
+      <h2>tooltips &amp; kbd</h2>
+      <div class="row">
+        <button class="btn" data-tip="copies to clipboard">hover me</button>
+        <button class="btn tip-bottom" data-tip="i appear below">below</button>
+        <button class="btn tip-left" data-tip="and left">left</button>
+        <span>press <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>p</kbd> for the palette</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>progress &amp; spinners</h2>
+      <div class="mb-4" style="max-width:26rem">
+        <div class="progress mb-2"><div class="progress-bar" style="width:64%"></div></div>
+        <div class="progress progress-success mb-2"><div class="progress-bar" style="width:88%"></div></div>
+        <div class="progress progress-warning"><div class="progress-bar" style="width:41%"></div></div>
+      </div>
+      <div class="row">
+        <span class="spinner"></span>
+        <span class="spinner spinner-sm"></span>
+        <span class="spinner spinner-lg"></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>modal</h2>
+      <button class="btn btn-primary" id="demo-modal-open">open dialog</button>
+      <dialog class="modal" id="demo-modal">
+        <div class="modal-header">reboot nukka?</div>
+        <div class="modal-body">this will take down the postgres vm. probably a bad idea.</div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="demo-modal-close">cancel</button>
+          <button class="btn btn-danger" id="demo-modal-close">reboot anyway</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section>
+      <h2>toasts</h2>
+      <p class="text-muted mb-4">static samples — position these in a <code>.toast-region</code> at the corner of your app.</p>
+      <div class="row">
+        <div class="toast toast-info"><div><div class="toast-title">deployed</div><div class="toast-body">dora is back up</div></div></div>
+        <div class="toast toast-warning"><div><div class="toast-title">disk 91%</div><div class="toast-body">shamu /home is filling up</div></div></div>
+        <div class="toast toast-danger"><div><div class="toast-title">unreachable</div><div class="toast-body">lily stopped answering pings</div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>sidebar, skeletons &amp; status dots</h2>
+      <div class="row mb-4">
+        <span><span class="status-dot status-success"></span> shamu up</span>
+        <span><span class="status-dot status-warning"></span> lily degraded</span>
+        <span><span class="status-dot status-danger"></span> nukka down</span>
+        <span><span class="status-dot status-success status-pulse"></span> live thing</span>
+      </div>
+      <div class="card p-4 mb-4" style="max-width:26rem">
+        <div class="d-flex items-center gap-3 mb-2">
+          <span class="skeleton skeleton-circle" style="width:2.5rem;height:2.5rem"></span>
+          <div class="grow">
+            <div class="skeleton skeleton-text" style="width:60%"></div>
+            <div class="skeleton skeleton-text" style="width:90%"></div>
+          </div>
+        </div>
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text" style="width:75%"></div>
+      </div>
+      <p class="text-muted">sidebar layout: wrap your page in <code>.layout</code> with a <code>.sidebar</code> aside — see the source for the full markup.</p>
+    </section>
+
+    <section>
+      <h2>terminal</h2>
+      <p class="text-muted mb-4">xterm.js bundled via vite, themed from the shared tokens. it follows the theme buttons above.</p>
+      <div id="term"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { createTerminal, applyTheme } from "../dist/terminal.js";
+    import { toast, initModal, initTabs } from "../dist/ui.js";
+
+    const term = createTerminal({
+      container: document.getElementById("term"),
+      rows: 14,
+      echo: true,
+      smoothCursor: true,
+      prompt: "\x1b[1;32m❯\x1b[0m ",
+      complete: (word) => ["help", "history", "clear", "hosts", "deploy dora", "deploy orkid"].filter((c) => c.startsWith(word)),
+      onLine: (line) => {
+        term.write(`\x1b[1;32m$\x1b[0m ${line}\r\n`);
+        term.write(`\x1b[38;5;244mecho: ${line}\x1b[0m\r\n`);
+      },
+    });
+
+    // little ansi banner to show off colors
+    term.write("\x1b[1m\x1b[38;5;39mshared\x1b[0m terminal\r\n");
+    term.write("\x1b[32msuccess\x1b[0m \x1b[33mwarning\x1b[0m \x1b[31mdanger\x1b[0m \x1b[1mbold\x1b[0m \x1b[4munderline\x1b[0m\r\n");
+    term.write("type something and hit enter\r\n\r\n");
+
+    // retheme the terminal when a theme button is clicked
+    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        // let the data-theme attribute land before reading css vars
+        requestAnimationFrame(() => applyTheme(term));
+      });
+    });
+
+    // ui helper bundle: tabs, modal, and a toast to prove it works
+    initTabs(document.getElementById("demo-tabs"));
+    const modal = document.getElementById("demo-modal");
+    document.getElementById("demo-modal-open").addEventListener("click", () => modal.showModal());
+    initModal(modal);
+    document.querySelectorAll(".modal-footer .btn").forEach((b) =>
+      b.addEventListener("click", () => {
+        modal.close();
+        toast("nothing happened. you clicked cancel.", { type: "info" });
+      })
+    );
+    setTimeout(() => toast("shared ui.js loaded", { type: "success", title: "hello" }), 600);
+  </script>
+
+  <script>
+    // demo-only theme switcher
+    const root = document.documentElement;
+    document.querySelectorAll("[data-theme-set]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const theme = btn.dataset.themeSet;
+        if (theme) {
+          root.dataset.theme = theme;
+        } else {
+          delete root.dataset.theme;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

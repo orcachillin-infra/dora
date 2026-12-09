@@ -1,0 +1,34 @@
+// tabs. .tabs > button.tab, activate with .is-active (wire it up in js).
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+
+  .tab {
+    padding: var(--space-2) var(--space-4);
+    border: none;
+    background: transparent;
+    color: var(--fg-muted);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+
+    &:hover {
+      color: var(--fg);
+      background: var(--bg-alt);
+    }
+
+    &.is-active {
+      color: var(--fg);
+      // accent underline instead of a box
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+  }
+}
+
+// panel that pairs with .tabs
+.tab-panel {
+  padding-top: var(--space-4);
+}

@@ -1,0 +1,95 @@
+// element defaults built on the tokens. typography, links, form basics.
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  // keep headings near their content
+  + * {
+    margin-block-start: var(--space-2);
+  }
+}
+
+h1 { font-size: var(--fs-4xl); }
+h2 { font-size: var(--fs-3xl); }
+h3 { font-size: var(--fs-2xl); }
+h4 { font-size: var(--fs-xl); }
+h5 { font-size: var(--fs-lg); }
+h6 { font-size: var(--fs-base); }
+
+p {
+  + p {
+    margin-block-start: var(--space-3);
+  }
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--link-hover);
+  }
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+code {
+  background: var(--bg-alt);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  background: var(--bg-alt);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  overflow-x: auto;
+
+  code {
+    background: none;
+    padding: 0;
+  }
+}
+
+mark {
+  background: var(--warning);
+  color: var(--c-black);
+  padding: 0 0.2em;
+  border-radius: var(--radius-sm);
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: var(--fg-muted);
+  margin-block: var(--space-5);
+}
+
+blockquote {
+  background: var(--bg-alt);
+  border-inline-start: 3px solid var(--accent);
+  padding: var(--space-3) var(--space-4);
+  color: var(--fg-muted);
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+// focus visibility for keyboard users, hidden for mouse
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,292 @@
+/* authentik brand css — shared library look.
+ * black bg, roboto mono, square corners, no borders (bg contrast instead).
+ * goes in the brand's Custom CSS field (Admin → System → Brands → default).
+ * descendant selectors only: the `>` combinator gets mangled on injection.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  /* shared palette (black theme) */
+  --ak-bg: #000000;
+  --ak-bg-alt: #1a1a1a;
+  --ak-bg-input: #212529;
+  --ak-bg-hover: #343a40;
+  --ak-fg: #f1f3f5;
+  --ak-fg-muted: #adb5bd;
+  --ak-accent: #4dabf7;
+  --ak-accent-hover: #74c0fc;
+  --ak-danger: #ff6b6b;
+  --ak-success: #69db7c;
+  --ak-warning: #ffd43b;
+
+  /* patternfly overrides */
+  --pf-global--BackgroundColor--100: #000000;
+  --pf-global--BackgroundColor--200: #0d0d0d;
+  --pf-global--BackgroundColor--300: #1a1a1a;
+  --pf-global--Color--100: #f1f3f5;
+  --pf-global--Color--200: #adb5bd;
+  --pf-global--Color--300: #868e96;
+  --pf-global--Color--400: #495057;
+  --pf-global--primary-color--100: #4dabf7;
+  --pf-global--primary-color--200: #74c0fc;
+  --pf-global--primary-color--300: #1c7ed6;
+  --pf-global--link--Color: #4dabf7;
+  --pf-global--link--Color--hover: #74c0fc;
+  --pf-global--link--Color--visited: #4dabf7;
+  --pf-global--danger-color--100: #ff6b6b;
+  --pf-global--danger-color--200: #fa5252;
+  --pf-global--success-color--100: #69db7c;
+  --pf-global--success-color--200: #51cf66;
+  --pf-global--warning-color--100: #ffd43b;
+  --pf-global--info-color--100: #4dabf7;
+  --pf-global--BorderColor--100: transparent;
+  --pf-global--BorderColor--200: transparent;
+  --pf-global--BorderColor--300: transparent;
+  --pf-global--BorderWidth--sm: 0;
+  --pf-global--BorderWidth--md: 0;
+  --pf-global--BorderWidth--lg: 0;
+  --pf-global--BorderRadius--sm: 0;
+  --pf-global--BorderRadius--lg: 0;
+  --pf-global--FontFamily--sans-serif: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --pf-global--FontFamily--redhatfont: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* authentik flow vars */
+  --ak-global--FontFamily--sans-serif: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ak-global--Color--100: #f1f3f5;
+  --ak-global--Color--200: #adb5bd;
+}
+
+/* the flow interface injects its background-image style tag after ours in
+ * the document, so equal specificity loses — double the selector to win */
+:root:root {
+  --ak-global--background-image: none;
+}
+
+/* square everything, everywhere (incl. shadow roots) */
+* {
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  background: #000000;
+  color: #f1f3f5;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* kill the photo background outright as well */
+.pf-c-background-image {
+  display: none !important;
+}
+
+/* ---- login layout ---- */
+
+.pf-c-login {
+  background: #000000;
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.pf-c-login__main {
+  background: #1a1a1a;
+  border: none !important;
+  box-shadow: none;
+}
+
+.pf-c-login__main-header {
+  background: transparent;
+}
+
+.pf-c-login__main-header p,
+.pf-c-login__main-header .pf-c-title,
+.pf-c-title {
+  color: #f1f3f5;
+  font-family: inherit;
+}
+
+.pf-c-login__main-body,
+.pf-c-login__main-footer {
+  background: transparent;
+  color: #f1f3f5;
+}
+
+.pf-c-login__footer {
+  color: #adb5bd;
+}
+
+.pf-c-login__footer a {
+  color: #4dabf7;
+}
+
+/* ---- forms ---- */
+
+.pf-c-form__group-label label,
+.pf-c-form label {
+  color: #f1f3f5;
+  font-weight: 500;
+}
+
+.pf-c-form-control,
+input,
+select,
+textarea {
+  background: #212529 !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  color: #f1f3f5;
+  font-family: inherit;
+  transition: box-shadow 150ms ease;
+}
+
+.pf-c-form-control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #4dabf7 !important;
+}
+
+.pf-c-form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #868e96;
+}
+
+.pf-c-text-input-group {
+  border: none !important;
+}
+
+.pf-c-text-input-group .pf-c-text-input-group__main {
+  background: #212529;
+}
+
+.pf-c-text-input-group .pf-c-text-input-group__text {
+  background: #343a40;
+  color: #adb5bd;
+}
+
+/* helper / hint text */
+.pf-c-form-helper-text,
+.pf-c-helper-text__item-text {
+  color: #adb5bd;
+}
+
+.pf-c-form-helper-text.pf-m-error,
+.pf-m-error {
+  color: #ff6b6b;
+}
+
+/* checkboxes */
+.pf-c-check__label {
+  color: #f1f3f5;
+}
+
+.pf-c-check__input {
+  accent-color: #4dabf7;
+}
+
+/* ---- buttons ---- */
+
+.pf-c-button {
+  font-family: inherit;
+  font-weight: 500;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background 150ms ease, filter 150ms ease;
+}
+
+.pf-c-button.pf-m-primary {
+  background: #4dabf7;
+  color: #ffffff;
+}
+
+.pf-c-button.pf-m-primary:hover,
+.pf-c-button.pf-m-primary:focus {
+  background: #74c0fc;
+  color: #ffffff;
+}
+
+.pf-c-button.pf-m-control,
+.pf-c-button.pf-m-secondary,
+.pf-c-button.pf-m-link {
+  background: #343a40;
+  color: #f1f3f5;
+}
+
+.pf-c-button.pf-m-control:hover,
+.pf-c-button.pf-m-secondary:hover,
+.pf-c-button.pf-m-link:hover {
+  background: #495057;
+  color: #f1f3f5;
+}
+
+.pf-c-button.pf-m-link {
+  background: transparent;
+  color: #4dabf7;
+}
+
+.pf-c-button.pf-m-link:hover {
+  background: #1a1a1a;
+  color: #74c0fc;
+}
+
+/* ---- alerts ---- */
+
+.pf-c-alert {
+  background: #212529;
+  border: none !important;
+  box-shadow: none;
+}
+
+.pf-c-alert__title,
+.pf-c-alert p {
+  color: #f1f3f5;
+}
+
+.pf-c-alert.pf-m-danger .pf-c-alert__title {
+  color: #ff6b6b;
+}
+
+.pf-c-alert.pf-m-success .pf-c-alert__title {
+  color: #69db7c;
+}
+
+.pf-c-alert.pf-m-warning .pf-c-alert__title {
+  color: #ffd43b;
+}
+
+/* ---- links & misc ---- */
+
+a {
+  color: #4dabf7;
+}
+
+a:hover {
+  color: #74c0fc;
+}
+
+/* brand logo area sits on the black bg */
+.pf-c-brand,
+.pf-c-login__header {
+  background: transparent;
+}
+
+/* progress / spinner tint */
+.pf-c-spinner {
+  color: #4dabf7;
+}
+
+/* user picker (prompt sources) */
+.pf-c-card {
+  background: #1a1a1a;
+  border: none !important;
+  box-shadow: none;
+}
+
+.pf-c-card__title,
+.pf-c-card__body {
+  color: #f1f3f5;
+}

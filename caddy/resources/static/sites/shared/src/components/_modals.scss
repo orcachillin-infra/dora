@@ -1,0 +1,39 @@
+// modals — styled for native <dialog>. show with dialog.showModal().
+
+dialog.modal {
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-alt);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+  max-width: min(90vw, 32rem);
+  // our reset zeroes all margins; dialogs need margin:auto to center
+  margin: auto;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-medium);
+    background: color-mix(in srgb, var(--fg) 8%, var(--bg-alt));
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+}
