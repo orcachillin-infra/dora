@@ -49,6 +49,7 @@ Kanidm clients currently in use:
 | `netbird` | NetBird 0.76.0 | `https://network.orcachill.in/oauth2/callback` |
 | `komodo` | Komodo | `https://komodo.orcachill.in/auth/oidc/callback` |
 | `forgejo` | Forgejo on Orkid | see `infra-orkid/forgejo` |
+| `excaliself` | `kgKe5B5PNBFZfLbBNFyYiX0WSSxZkCmdkk1Jerht` | `https://draw.orcachill.in/api/auth/callback/oidc` | `/etc/komodo/secrets/excaliself.env` on orkid | wired, live |
 | `jellyfin` | Jellyfin on Shamu | Jellyfin SSO plugin callback |
 | `tidarr` | Tidarr on Shamu | check app config |
 
@@ -74,6 +75,8 @@ Notes from the migration, in the order they bit:
 - Forgejo only requests `openid` by default. Without `--scopes openid --scopes email --scopes profile` an OIDC login has no email claim and the account cannot be created. The source cache also needs a container restart before the new scopes show up in the authorize URL.
 - Komodo reads OIDC from env vars, but it is deployed from `/root/komodo`, not from this repo, and `docker compose` there needs `--env-file compose.env` or the `${...}` substitutions fail and nothing is recreated.
 - NetBird federates through its own embedded IdP. The upstream connector row lives in `idp.db` (table `connector`, type `oidc`) and is written with the management server stopped. Local email and password login stays enabled as break-glass, and `extra_user_approval_required` is on, so a first login creates an identity that needs approving.
+- Excaliself (added 2026-12-11) got its own signing keypair `excaliself-signing` (`42d7b711-9f49-4bde-8a98-2b64aa6d1301`) instead of borrowing another app's. `SSO_ALLOWED_DOMAINS` is unset on the app side, so any user in the `users` group gets an excaliself account on first sign-in.
+- Akadmin hits its TOTP stage on API flow logins, so nova automation uses an API token row inserted directly into `authentik_core_token` (identifier `nova-automation`, intent `api`, no expiry). The key is stored plaintext, copy is at `/root/komodo/secrets/authentik-api-token-nova`. Revoke via the tokens API or by deleting that DB row.
 - The `authentik/media` directory is mounted but was owned by root while the server runs as `1000:1000`. It is chowned now; without that, media uploads fail.
 
 ## Cutover
