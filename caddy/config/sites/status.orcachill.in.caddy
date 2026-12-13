@@ -1,0 +1,8 @@
+##
+## Uppies status page
+##
+
+status.orcachill.in {
+	import error_pages
+	reverse_proxy 127.0.0.1:8083
+}

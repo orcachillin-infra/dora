@@ -1,0 +1,11 @@
+services:
+  uppies:
+    image: ghcr.io/schmayterling/uppies@sha256:333ac1625d163353aeb4979378a8b566fc7baca6cdf4b0a11ae0f8f3dcdc5ac6
+    container_name: uppies-dora
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8083:8080"
+    volumes:
+      - /var/lib/uppies-dora/data:/data
